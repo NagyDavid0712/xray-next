@@ -236,7 +236,7 @@ void CStats::OnRender()
             const CSound_stats_ext::SItem& item = *_I;
             if (item._3D)
             {
-                GEnv.DU->DrawCross(item.params.position, 0.5f, 0xFF0000FF, true);
+                GEnv.DU->DrawSound(item.params.position, 0.5f, 0xFF0000FF);
                 if (g_stats_flags.is(st_sound_min_dist))
                     GEnv.DU->DrawSphere(
                         Fidentity, item.params.position, item.params.min_distance, 0x400000FF, 0xFF0000FF, true, true);
@@ -244,7 +244,7 @@ void CStats::OnRender()
                     GEnv.DU->DrawSphere(
                         Fidentity, item.params.position, item.params.max_distance, 0x4000FF00, 0xFF008000, true, true);
 
-                xr_string out_txt = (out_txt.size() && g_stats_flags.is(st_sound_info_name)) ? item.name.c_str() : "";
+                xr_string out_txt = (item.name.size() && g_stats_flags.is(st_sound_info_name)) ? item.name.c_str() : "";
 
                 if (item.game_object)
                 {
