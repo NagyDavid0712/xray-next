@@ -25,7 +25,10 @@ CUIComboBox::CUIComboBox() : CUIWindow("CUIComboBox")
 
 CUIComboBox::~CUIComboBox()
 {
-    UI().Focus().UnregisterFocusable(this);
+    auto& focus = UI().Focus();
+    if (focus.GetLocker() == &m_list_frame)
+        focus.Unlock();
+    focus.UnregisterFocusable(this);
 }
 
 void CUIComboBox::SetListLength(int length)
