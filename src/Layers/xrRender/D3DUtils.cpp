@@ -545,7 +545,12 @@ void CDrawUtilities::DrawRomboid(const Fvector& p, float r, u32 c)
 }
 //------------------------------------------------------------------------------
 
-void CDrawUtilities::DrawSound(const Fvector& p, float r, u32 c) { DrawCross(p, r, r, r, r, r, r, c, true); }
+void CDrawUtilities::DrawSound(const Fvector& p, float r, u32 c)
+{
+    RCache.set_xform_world(Fidentity);
+    DU_DRAW_SH(RImplementation.m_WireShader);
+    DrawCross(p, r, r, r, r, r, r, c, true);
+}
 //------------------------------------------------------------------------------
 void CDrawUtilities::DrawIdentCone(BOOL bSolid, BOOL bWire, u32 clr_s, u32 clr_w)
 {
